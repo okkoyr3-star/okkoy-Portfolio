@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Okkoy Roy — Cyber Security Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#07080f;--surface:#10111c;--surface2:#181928;--border:#252640;
+  --accent:#00f5c4;--accent2:#7c3aed;--accent3:#f59e0b;
+  --text:#eeeeff;--muted:#7777aa;
+  --font-head:'Syne',sans-serif;--font-mono:'Space Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font-head);min-height:100vh;overflow-x:hidden}
+
+/* ── ANIMATED BG ── */
+#bg-canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.page-wrap{position:relative;z-index:1}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(7,8,15,0.88);backdrop-filter:blur(20px);border-bottom:1px solid rgba(37,38,64,0.8);padding:0 2rem;height:56px;display:flex;align-items:center;justify-content:space-between}
+.nav-brand{font-size:18px;font-weight:800;letter-spacing:-0.5px;color:var(--accent);cursor:pointer;text-shadow:0 0 20px rgba(0,245,196,.35)}
+.nav-links{display:flex;gap:2px;flex-wrap:wrap}
+.nav-btn{background:transparent;border:none;color:var(--muted);font-family:var(--font-mono);font-size:11px;padding:6px 11px;cursor:pointer;border-radius:6px;transition:all .2s;letter-spacing:.04em;text-transform:uppercase}
+.nav-btn:hover{color:var(--text);background:var(--surface2)}
+.nav-btn.active{color:var(--accent);background:rgba(0,245,196,.08)}
+
+/* ── PAGES ── */
+.page{display:none;min-height:100vh;padding-top:56px}
+.page.active{display:block;animation:fadeIn .35s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.page-inner{max-width:900px;margin:0 auto;padding:4rem 2rem}
+.page-label{font-family:var(--font-mono);font-size:11px;color:var(--accent);text-transform:uppercase;letter-spacing:.15em;margin-bottom:.5rem}
+.page-title{font-size:clamp(30px,4vw,52px);font-weight:800;letter-spacing:-1.5px;line-height:1.05;margin-bottom:2.5rem}
+.page-title span{color:var(--accent)}
+
+/* shared card */
+.card{background:rgba(16,17,28,.82);border:1px solid var(--border);border-radius:16px;backdrop-filter:blur(8px)}
+
+/* ── HERO ── */
+.hero{min-height:calc(100vh - 56px);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4rem;padding:4rem}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(0,245,196,.06);border:1px solid rgba(0,245,196,.2);border-radius:100px;padding:6px 18px;margin-bottom:1.75rem}
+.hero-tag-dot{width:8px;height:8px;background:var(--accent);border-radius:50%;animation:pulse 2s infinite;box-shadow:0 0 8px var(--accent)}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
+.hero-tag-text{font-family:var(--font-mono);font-size:11px;color:var(--accent);letter-spacing:.1em}
+.hero-name{font-size:clamp(40px,5.5vw,74px);font-weight:800;line-height:1.0;letter-spacing:-2.5px;margin-bottom:1rem}
+.hero-name span{color:var(--accent);text-shadow:0 0 40px rgba(0,245,196,.28)}
+.hero-role{font-family:var(--font-mono);font-size:12px;color:var(--muted);margin-bottom:.75rem;line-height:2.2}
+.hero-role b{color:var(--accent3)}
+.hero-role .hi{color:var(--accent)}
+.hire-bar{background:linear-gradient(90deg,rgba(0,245,196,.09),rgba(124,58,237,.06));border:1px solid rgba(0,245,196,.18);border-radius:10px;padding:14px 18px;margin:1.25rem 0 1.75rem;font-size:13px;line-height:1.75;color:var(--text)}
+.hire-bar strong{color:var(--accent)}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn-primary{background:var(--accent);color:#000;font-family:var(--font-mono);font-size:12px;font-weight:700;padding:12px 28px;border:none;border-radius:8px;cursor:pointer;transition:all .2s;letter-spacing:.05em;box-shadow:0 0 24px rgba(0,245,196,.22)}
+.btn-primary:hover{background:#00ddb0;transform:translateY(-2px);box-shadow:0 4px 32px rgba(0,245,196,.35)}
+.btn-secondary{background:transparent;color:var(--text);font-family:var(--font-mono);font-size:12px;padding:12px 28px;border:1px solid var(--border);border-radius:8px;cursor:pointer;transition:all .2s}
+.btn-secondary:hover{border-color:var(--accent);color:var(--accent)}
+.hero-right{display:flex;justify-content:center}
+.avatar-card{background:rgba(16,17,28,.8);border:1px solid var(--border);border-radius:24px;padding:2.5rem;text-align:center;width:100%;max-width:300px;position:relative;overflow:hidden;backdrop-filter:blur(12px)}
+.avatar-card::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;background:radial-gradient(circle,rgba(0,245,196,.1) 0%,transparent 70%)}
+.avatar-card::after{content:'';position:absolute;bottom:-40px;left:-40px;width:150px;height:150px;background:radial-gradient(circle,rgba(124,58,237,.1) 0%,transparent 70%)}
+.avatar-circle{width:110px;height:110px;background:linear-gradient(135deg,var(--accent2),var(--accent));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:800;color:#fff;margin:0 auto 1.25rem;box-shadow:0 0 40px rgba(0,245,196,.18)}
+.avatar-name{font-size:20px;font-weight:800;margin-bottom:4px}
+.avatar-sub{font-family:var(--font-mono);font-size:11px;color:var(--accent);margin-bottom:1.5rem}
+.chip-grid{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}
+.chip{font-family:var(--font-mono);font-size:10px;padding:4px 11px;border-radius:100px;border:1px solid}
+.c-teal{background:rgba(0,245,196,.08);border-color:rgba(0,245,196,.2);color:var(--accent)}
+.c-purple{background:rgba(124,58,237,.1);border-color:rgba(124,58,237,.25);color:#a78bfa}
+.c-amber{background:rgba(245,158,11,.08);border-color:rgba(245,158,11,.2);color:var(--accent3)}
+.c-cisco{background:rgba(0,150,255,.08);border-color:rgba(0,150,255,.2);color:#60a5fa}
+.c-aws{background:rgba(255,153,0,.08);border-color:rgba(255,153,0,.2);color:#fb923c}
+
+/* ── ABOUT ── */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.about-bio{grid-column:1/-1;padding:2rem}
+.about-bio p{color:var(--muted);line-height:1.9;font-size:14px}
+.about-bio p+p{margin-top:.9rem}
+.about-bio strong{color:var(--text)}
+.hl-box{background:linear-gradient(90deg,rgba(0,245,196,.07),transparent);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:13px 18px;margin:1.2rem 0;font-size:13px;color:var(--text);line-height:1.8}
+.hl-box strong{color:var(--accent)}
+.hl-box.amber{background:linear-gradient(90deg,rgba(245,158,11,.07),transparent);border-left-color:var(--accent3)}
+.hl-box.amber strong{color:var(--accent3)}
+.tech-strip{display:flex;gap:10px;flex-wrap:wrap;margin-top:1.5rem}
+.tech-badge{display:flex;align-items:center;gap:8px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:8px 14px;font-size:12px;font-weight:600}
+.dot{width:8px;height:8px;border-radius:50%}
+.info-card{padding:1.5rem}
+.info-card h3{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--accent3);font-family:var(--font-mono);margin-bottom:1rem}
+.info-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px}
+.info-row:last-child{border-bottom:none}
+.info-row .lbl{color:var(--muted);font-family:var(--font-mono);font-size:11px}
+.info-row .val{color:var(--text);font-weight:600}
+.int-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.int-item{background:var(--surface2);border-radius:8px;padding:10px 12px;display:flex;align-items:center;gap:9px;font-size:12px;border:1px solid var(--border)}
+
+/* ── SKILLS ── */
+.vendor-row{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:2rem}
+.vendor-card{padding:1.75rem;border-radius:16px;border:1px solid;backdrop-filter:blur(8px)}
+.v-cisco{background:rgba(0,150,255,.04);border-color:rgba(0,150,255,.18)}
+.v-aws{background:rgba(255,153,0,.04);border-color:rgba(255,153,0,.18)}
+.vendor-head{display:flex;align-items:center;gap:12px;margin-bottom:1rem}
+.v-logo{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px}
+.v-logo-cisco{background:rgba(0,150,255,.1);border:1px solid rgba(0,150,255,.18)}
+.v-logo-aws{background:rgba(255,153,0,.08);border:1px solid rgba(255,153,0,.18)}
+.vendor-title{font-size:16px;font-weight:700}
+.vendor-sub{font-family:var(--font-mono);font-size:11px;color:var(--muted)}
+.vendor-desc{font-size:13px;color:var(--muted);line-height:1.75;margin-bottom:1rem}
+.v-tags{display:flex;gap:6px;flex-wrap:wrap}
+.vt{font-family:var(--font-mono);font-size:10px;padding:3px 9px;border-radius:4px;border:1px solid}
+.vt-b{background:rgba(0,150,255,.08);border-color:rgba(0,150,255,.18);color:#60a5fa}
+.vt-o{background:rgba(255,153,0,.08);border-color:rgba(255,153,0,.18);color:#fb923c}
+.skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:2rem}
+.skill-cat{padding:1.5rem}
+.skill-cat h3{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--accent3);margin-bottom:1.25rem}
+.sb-item{margin-bottom:14px}
+.sb-lbl{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px}
+.sb-lbl span:last-child{color:var(--muted);font-family:var(--font-mono);font-size:11px}
+.sb-bg{background:var(--surface2);border-radius:100px;height:5px;overflow:hidden}
+.sb-fill{height:100%;border-radius:100px;transition:width 1.3s cubic-bezier(.4,0,.2,1)}
+.f-teal{background:linear-gradient(90deg,#00b894,#00f5c4)}
+.f-amber{background:linear-gradient(90deg,#d97706,#f59e0b)}
+.f-purple{background:linear-gradient(90deg,#5b21b6,#a78bfa)}
+.f-blue{background:linear-gradient(90deg,#1d4ed8,#60a5fa)}
+.f-orange{background:linear-gradient(90deg,#c2410c,#fb923c)}
+.tools-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.tool-card{padding:14px 10px;text-align:center;border-radius:10px}
+.tool-icon{font-size:24px;margin-bottom:6px;display:block}
+.tool-name{font-size:12px;font-weight:600}
+.tool-sub{font-family:var(--font-mono);font-size:10px;color:var(--muted);margin-top:2px}
+
+/* ── LEARNING ── */
+.learning-intro{font-size:14px;color:var(--muted);line-height:1.9;margin-bottom:2.5rem;max-width:600px}
+.learning-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:2rem}
+.lc{padding:1.75rem;transition:border-color .2s,transform .2s}
+.lc:hover{border-color:rgba(0,245,196,.3)!important;transform:translateY(-3px)}
+.lc-hd{display:flex;align-items:center;gap:14px;margin-bottom:1rem}
+.lc-ico{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.ico-teal{background:rgba(0,245,196,.09);border:1px solid rgba(0,245,196,.18)}
+.ico-purple{background:rgba(124,58,237,.09);border:1px solid rgba(124,58,237,.18)}
+.ico-amber{background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.18)}
+.ico-red{background:rgba(239,68,68,.07);border:1px solid rgba(239,68,68,.18)}
+.lc-title{font-size:16px;font-weight:700}
+.lc-platform{font-family:var(--font-mono);font-size:11px;color:var(--muted)}
+.lc-desc{font-size:13px;color:var(--muted);line-height:1.75;margin-bottom:1rem}
+.lc-tags{display:flex;gap:6px;flex-wrap:wrap}
+.lc-tag{font-family:var(--font-mono);font-size:10px;padding:3px 9px;border-radius:4px;background:var(--surface2);border:1px solid var(--border);color:var(--muted)}
+.prog-row{display:flex;align-items:center;gap:12px;margin-top:12px}
+.prog-lbl{font-family:var(--font-mono);font-size:10px;color:var(--muted);white-space:nowrap}
+.prog-bar{flex:1;background:var(--surface2);border-radius:100px;height:4px;overflow:hidden}
+.prog-fill{height:100%;border-radius:100px}
+.status{font-family:var(--font-mono);font-size:10px;padding:3px 9px;border-radius:100px;white-space:nowrap;border:1px solid}
+.s-active{background:rgba(0,245,196,.07);border-color:rgba(0,245,196,.2);color:var(--accent)}
+.s-ongoing{background:rgba(245,158,11,.07);border-color:rgba(245,158,11,.2);color:var(--accent3)}
+.s-learning{background:rgba(124,58,237,.08);border-color:rgba(124,58,237,.2);color:#a78bfa}
+.kql-block{padding:1.75rem;margin-bottom:1.5rem;border-radius:16px}
+.kql-block h3{font-family:var(--font-mono);font-size:11px;color:var(--accent3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1rem}
+.kql-code{background:rgba(0,0,0,.45);border:1px solid var(--border);border-radius:8px;padding:1rem 1.25rem;font-family:var(--font-mono);font-size:12px;line-height:1.9;overflow-x:auto}
+.kk{color:#a78bfa}.kt{color:var(--accent)}.ks{color:var(--accent3)}.kc{color:#44445a}
+
+/* ── PROJECTS ── */
+.proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.proj-card{overflow:hidden;transition:transform .2s,border-color .2s}
+.proj-card:hover{transform:translateY(-4px);border-color:rgba(0,245,196,.3)!important}
+.proj-card.feat{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}
+.proj-vis{background:linear-gradient(135deg,rgba(0,245,196,.04),rgba(124,58,237,.1));display:flex;align-items:center;justify-content:center;font-size:72px;padding:2.5rem}
+.proj-hd{padding:1.25rem 1.5rem;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:flex-start}
+.proj-body{padding:1.5rem}
+.proj-title{font-size:16px;font-weight:700;margin-bottom:8px}
+.proj-desc{font-size:13px;color:var(--muted);line-height:1.75}
+.proj-tech{display:flex;gap:6px;flex-wrap:wrap;margin-top:1rem}
+.tt{background:var(--surface2);border:1px solid var(--border);color:var(--muted);font-family:var(--font-mono);font-size:10px;padding:3px 8px;border-radius:4px}
+.ps{font-family:var(--font-mono);font-size:10px;padding:3px 10px;border-radius:100px;border:1px solid}
+.ps-done{background:rgba(0,245,196,.07);border-color:rgba(0,245,196,.2);color:var(--accent)}
+.ps-wip{background:rgba(245,158,11,.07);border-color:rgba(245,158,11,.2);color:var(--accent3)}
+
+
+
+/* ── CONTACT ── */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.contact-intro{font-size:14px;color:var(--muted);line-height:1.9;margin-bottom:2rem}
+.contact-links{display:flex;flex-direction:column;gap:10px}
+.clink{display:flex;align-items:center;gap:14px;padding:14px 16px;transition:all .2s;text-decoration:none;color:var(--text);border-radius:12px}
+.clink:hover{border-color:rgba(0,245,196,.3)!important;transform:translateX(4px)}
+.clink-ico{width:38px;height:38px;background:var(--surface2);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.clink-lbl{font-size:11px;color:var(--muted);font-family:var(--font-mono);margin-bottom:2px}
+.clink-val{font-size:13px;font-weight:600}
+.cf{padding:2rem}
+.f-group{margin-bottom:1.1rem}
+.f-label{font-family:var(--font-mono);font-size:10px;color:var(--accent);text-transform:uppercase;letter-spacing:.12em;display:block;margin-bottom:7px}
+.f-input{width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:10px 13px;color:var(--text);font-family:var(--font-head);font-size:13px;outline:none;transition:border-color .2s}
+.f-input:focus{border-color:var(--accent)}
+textarea.f-input{resize:vertical;min-height:90px}
+.f-submit{width:100%;background:var(--accent);color:#000;font-family:var(--font-mono);font-size:12px;font-weight:700;padding:12px;border:none;border-radius:8px;cursor:pointer;transition:all .2s;letter-spacing:.05em;box-shadow:0 0 20px rgba(0,245,196,.18)}
+.f-submit:hover{background:#00ddb0;box-shadow:0 4px 28px rgba(0,245,196,.28)}
+#fs{display:none;margin-top:10px;color:var(--accent);font-family:var(--font-mono);font-size:12px;text-align:center}
+
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+
+@media(max-width:700px){
+  .hero{grid-template-columns:1fr;padding:2rem 1.5rem;gap:2rem}
+  .hero-right{display:none}
+  .about-grid,.skills-grid,.proj-grid,.contact-grid,.learning-grid,.vendor-row{grid-template-columns:1fr}
+  .about-bio{grid-column:auto}
+  .proj-card.feat{grid-template-columns:1fr}
+  .proj-vis{display:none}
+  .tools-grid{grid-template-columns:repeat(2,1fr)}
+  .page-inner{padding:2rem 1.25rem}
+  .nav-btn{font-size:10px;padding:5px 8px}
+}
+</style>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+
+<div class="page-wrap">
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-brand" onclick="goTo('home')">OR/</div>
+  <div class="nav-links">
+    <button class="nav-btn active" onclick="goTo('home')">Home</button>
+    <button class="nav-btn" onclick="goTo('about')">About</button>
+    <button class="nav-btn" onclick="goTo('skills')">Skills</button>
+    <button class="nav-btn" onclick="goTo('learning')">Learning</button>
+    <button class="nav-btn" onclick="goTo('projects')">Projects</button>
+    <button class="nav-btn" onclick="goTo('contact')">Contact</button>
+  </div>
+</nav>
+
+<!-- ── HOME ── -->
+<section class="page active" id="home">
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-tag">
+        <span class="hero-tag-dot"></span>
+        <span class="hero-tag-text">Open to work · Melbourne, AU</span>
+      </div>
+      <h1 class="hero-name">Okkoy<br><span>Roy</span></h1>
+      <div class="hero-role">
+        B. Information Technology · <b>Cyber Security Major</b><br>
+        RMIT University · Graduated December 2025<br>
+        <span class="hi">Cisco Networking</span> · <span class="hi">AWS Cloud</span> · <span class="hi">KQL / Sentinel</span><br>
+        TryHackMe · Hack The Box · Always Learning
+      </div>
+      <div class="hire-bar">
+        <strong>Why hire me?</strong> I bring hands-on experience with <strong>Cisco networking</strong> and <strong>AWS cloud</strong>, a full Cyber Security degree, and I upskill every day through CTF challenges and KQL threat hunting. I'm driven, adaptable and ready to contribute from day one.
+      </div>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="goTo('projects')">View Projects</button>
+        <button class="btn-secondary" onclick="goTo('contact')">Hire Me</button>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="avatar-card">
+        <div class="avatar-circle">OR</div>
+        <div class="avatar-name">Okkoy Roy</div>
+        <div class="avatar-sub">// cyber_security.graduate</div>
+        <div class="chip-grid">
+          <span class="chip c-teal">Cyber Security</span>
+          <span class="chip c-cisco">Cisco</span>
+          <span class="chip c-aws">AWS</span>
+          <span class="chip c-purple">KQL / SIEM</span>
+          <span class="chip c-teal">TryHackMe</span>
+          <span class="chip c-amber">Hack The Box</span>
+          <span class="chip c-teal">Forensics</span>
+          <span class="chip c-cisco">Linux</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section class="page" id="about">
+  <div class="page-inner">
+    <p class="page-label">// about_me</p>
+    <h1 class="page-title">Who is<br><span>Okkoy Roy?</span></h1>
+    <div class="about-grid">
+      <div class="about-bio card">
+        <p>I'm a <strong>fresh IT graduate from RMIT University</strong> with a Bachelor of Information Technology, majoring in Cyber Security. I completed my degree in December 2025 and I'm actively looking for my first professional role in tech.</p>
+        <div class="hl-box">
+          <strong>Cisco Networking:</strong> I've spent significant time working with Cisco technologies — configuring routers and switches, implementing VLANs, routing protocols (OSPF, RIP) and access control lists, and applying security at the network layer. Cisco has been a core part of my networking education and lab work and I'm confident working with Cisco IOS in real-world environments.
+        </div>
+        <div class="hl-box amber">
+          <strong style="color:var(--accent3)">AWS Cloud:</strong> I've been building real confidence in AWS through hands-on learning — working with EC2, S3, IAM, VPC, CloudWatch and Security Groups. I understand cloud security principles, the shared responsibility model and deployment pipelines. I'm ready to hit the ground running in a cloud-focused role.
+        </div>
+        <p>Since graduating, I've been levelling up independently through <strong>TryHackMe</strong>, <strong>Hack The Box</strong> and learning <strong>KQL for threat hunting</strong> in Microsoft Sentinel. I'm motivated, curious, and I take initiative — I don't wait to be taught, I go and find out.</p>
+        <div class="tech-strip">
+          <div class="tech-badge"><span class="dot" style="background:#0096ff"></span>Cisco</div>
+          <div class="tech-badge"><span class="dot" style="background:#ff9900"></span>AWS</div>
+          <div class="tech-badge"><span class="dot" style="background:#00f5c4"></span>KQL / Sentinel</div>
+          <div class="tech-badge"><span class="dot" style="background:#a78bfa"></span>TryHackMe</div>
+          <div class="tech-badge"><span class="dot" style="background:#f59e0b"></span>Hack The Box</div>
+          <div class="tech-badge"><span class="dot" style="background:#60a5fa"></span>Linux</div>
+        </div>
+      </div>
+      <div class="info-card card">
+        <h3>Quick Info</h3>
+        <div class="info-row"><span class="lbl">Degree</span><span class="val">B. Information Technology</span></div>
+        <div class="info-row"><span class="lbl">Major</span><span class="val">Cyber Security</span></div>
+        <div class="info-row"><span class="lbl">University</span><span class="val">RMIT University</span></div>
+        <div class="info-row"><span class="lbl">Graduated</span><span class="val">Dec 2025</span></div>
+        <div class="info-row"><span class="lbl">Location</span><span class="val">Melbourne, AU</span></div>
+        <div class="info-row"><span class="lbl">Status</span><span class="val" style="color:var(--accent)">✓ Available Now</span></div>
+      </div>
+      <div class="info-card card">
+        <h3>Interests</h3>
+        <div class="int-grid">
+          <div class="int-item">🔐 Pen Testing</div>
+          <div class="int-item">☁️ Cloud Security</div>
+          <div class="int-item">🔵 Cisco / Networking</div>
+          <div class="int-item">🔍 Forensics</div>
+          <div class="int-item">📊 KQL / SIEM</div>
+          <div class="int-item">🤖 Automation</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SKILLS ── -->
+<section class="page" id="skills">
+  <div class="page-inner">
+    <p class="page-label">// skills &amp; tools</p>
+    <h1 class="page-title">Technical<br><span>Expertise</span></h1>
+
+    <div class="vendor-row">
+      <div class="vendor-card v-cisco">
+        <div class="vendor-head">
+          <div class="v-logo v-logo-cisco">🔵</div>
+          <div><div class="vendor-title">Cisco Networking</div><div class="vendor-sub">Routers · Switches · Security</div></div>
+        </div>
+        <div class="vendor-desc">Hands-on experience configuring Cisco routers and switches, implementing VLANs, ACLs and routing protocols (OSPF, RIP). Strong foundation built through real lab work and applied coursework in networking and security.</div>
+        <div class="v-tags">
+          <span class="vt vt-b">Cisco IOS</span><span class="vt vt-b">VLANs</span><span class="vt vt-b">OSPF / RIP</span><span class="vt vt-b">ACLs</span><span class="vt vt-b">Packet Tracer</span><span class="vt vt-b">Network Security</span>
+        </div>
+      </div>
+      <div class="vendor-card v-aws">
+        <div class="vendor-head">
+          <div class="v-logo v-logo-aws">🟠</div>
+          <div><div class="vendor-title">Amazon Web Services</div><div class="vendor-sub">Cloud · Security · Deployment</div></div>
+        </div>
+        <div class="vendor-desc">Confident working with core AWS services — EC2, S3, IAM, VPC, CloudWatch and Security Groups. Experience deploying secure infrastructure, managing least-privilege access policies and understanding the cloud shared responsibility model.</div>
+        <div class="v-tags">
+          <span class="vt vt-o">EC2 / S3</span><span class="vt vt-o">IAM</span><span class="vt vt-o">VPC</span><span class="vt vt-o">CloudWatch</span><span class="vt vt-o">Security Groups</span><span class="vt vt-o">Cloud Security</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="skills-grid">
+      <div class="skill-cat card">
+        <h3>Cyber Security</h3>
+        <div class="sb-item"><div class="sb-lbl"><span>Network Security</span><span>87%</span></div><div class="sb-bg"><div class="sb-fill f-teal" style="width:87%"></div></div></div>
+        <div class="sb-item"><div class="sb-lbl"><span>Cyber Governance</span><span>73%</span></div><div class="sb-bg"><div class="sb-fill f-teal" style="width:73%"></div></div></div>
+        <div class="sb-item"><div class="sb-lbl"><span>Security Testing</span><span>62%</span></div><div class="sb-bg"><div class="sb-fill f-teal" style="width:62%"></div></div></div>
+        <div class="sb-item"><div class="sb-lbl"><span>Incident Response</span><span>61%</span></div><div class="sb-bg"><div class="sb-fill f-teal" style="width:61%"></div></div></div>
+        <div class="sb-item"><div class="sb-lbl"><span>Security in Computing</span><span>64%</span></div><div class="sb-bg"><div class="sb-fill f-teal" style="width:64%"></div></div></div>
+      </div>
+      <div class="skill-cat card">
+        <h3>Cloud &amp; Networking</h3>
+        <div class="sb-item"><div class="sb-lbl"><span>Cisco Networking</span><span>Confident</span></div><div class="sb-bg"><div class="sb-fill f-blue" style="width:78%"></div></div></div>
+        <div class="sb-item"><div class="sb-lbl"><span>AWS Cloud</span><span>Confident</span></div><div class="sb-bg"><div class="sb-fill f-orange" style="width:72%"></div></div></div>
+        <div class="sb-item"><div class="sb-lbl"><span>Data &amp; Networking</span><span>80%</span></div><div class="sb-bg"><div class="sb-fill f-amber" style="width:80%"></div></div></div>
+        <div class="sb-item"><div class="sb-lbl"><span>Cloud Security</span><span>71%</span></div><div class="sb-bg"><div class="sb-fill f-amber" style="width:71%"></div></div></div>
+        <div class="sb-item"><div class="sb-lbl"><span>Systems Deployment</span><span>58%</span></div><div class="sb-bg"><div class="sb-fill f-amber" style="width:58%"></div></div></div>
+      </div>
+      <div class="skill-cat card">
+        <h3>Development</h3>
+        <div class="sb-item"><div class="sb-lbl"><span>Programming Project</span><span>74%</span></div><div class="sb-bg"><div class="sb-fill f-purple" style="width:74%"></div></div></div>
+        <div class="sb-item"><div class="sb-lbl"><span>Web Programming</span><span>73%</span></div><div class="sb-bg"><div class="sb-fill f-purple" style="width:73%"></div></div></div>
+        <div class="sb-item"><div class="sb-lbl"><span>Programming Studio</span><span>73%</span></div><div class="sb-bg"><div class="sb-fill f-purple" style="width:73%"></div></div></div>
+        <div class="sb-item"><div class="sb-lbl"><span>Software Engineering</span><span>69%</span></div><div class="sb-bg"><div class="sb-fill f-purple" style="width:69%"></div></div></div>
+      </div>
+      <div class="skill-cat card">
+        <h3>Other Areas</h3>
+        <div class="sb-item"><div class="sb-lbl"><span>AI Foundations</span><span>77%</span></div><div class="sb-bg"><div class="sb-fill f-teal" style="width:77%"></div></div></div>
+        <div class="sb-item"><div class="sb-lbl"><span>Digital Forensics</span><span>74%</span></div><div class="sb-bg"><div class="sb-fill f-teal" style="width:74%"></div></div></div>
+        <div class="sb-item"><div class="sb-lbl"><span>Blockchain</span><span>67%</span></div><div class="sb-bg"><div class="sb-fill f-teal" style="width:67%"></div></div></div>
+        <div class="sb-item"><div class="sb-lbl"><span>Innovation &amp; Future of Work</span><span>84%</span></div><div class="sb-bg"><div class="sb-fill f-teal" style="width:84%"></div></div></div>
+      </div>
+    </div>
+
+    <p class="page-label" style="margin-bottom:1rem">// tools &amp; tech</p>
+    <div class="tools-grid">
+      <div class="tool-card card"><span class="tool-icon">🔵</span><div class="tool-name">Cisco IOS</div><div class="tool-sub">Routers &amp; Switches</div></div>
+      <div class="tool-card card"><span class="tool-icon">🟠</span><div class="tool-name">AWS</div><div class="tool-sub">EC2 · S3 · IAM · VPC</div></div>
+      <div class="tool-card card"><span class="tool-icon">📊</span><div class="tool-name">KQL / Sentinel</div><div class="tool-sub">Threat Hunting</div></div>
+      <div class="tool-card card"><span class="tool-icon">🐍</span><div class="tool-name">Python</div><div class="tool-sub">Scripting &amp; Automation</div></div>
+      <div class="tool-card card"><span class="tool-icon">🌐</span><div class="tool-name">HTML · CSS · JS</div><div class="tool-sub">Web Development</div></div>
+      <div class="tool-card card"><span class="tool-icon">🔍</span><div class="tool-name">Wireshark</div><div class="tool-sub">Packet Analysis</div></div>
+      <div class="tool-card card"><span class="tool-icon">🐧</span><div class="tool-name">Linux / Kali</div><div class="tool-sub">CLI &amp; Pen Testing</div></div>
+      <div class="tool-card card"><span class="tool-icon">🔐</span><div class="tool-name">Burp Suite</div><div class="tool-sub">Web Security Testing</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── LEARNING ── -->
+<section class="page" id="learning">
+  <div class="page-inner">
+    <p class="page-label">// self_study</p>
+    <h1 class="page-title">What I'm<br><span>Learning Now</span></h1>
+    <p class="learning-intro">Since graduating I've been putting in consistent extra work to build real, hands-on security skills. Here's what I'm actively studying and practicing.</p>
+    <div class="learning-grid">
+      <div class="lc card">
+        <div class="lc-hd"><div class="lc-ico ico-teal">🎯</div><div><div class="lc-title">TryHackMe</div><div class="lc-platform">tryhackme.com</div></div></div>
+        <div class="lc-desc">Working through guided CTF-style rooms covering Linux fundamentals, web exploitation, network analysis, privilege escalation and OSINT. Building both offensive and defensive security skills in a structured lab environment.</div>
+        <div class="lc-tags"><span class="lc-tag">CTF</span><span class="lc-tag">Linux</span><span class="lc-tag">Web Exploit</span><span class="lc-tag">Privesc</span><span class="lc-tag">OSINT</span></div>
+        <div class="prog-row"><span class="prog-lbl">Progress</span><div class="prog-bar"><div class="prog-fill f-teal" style="width:45%"></div></div><span class="status s-active">Active</span></div>
+      </div>
+      <div class="lc card">
+        <div class="lc-hd"><div class="lc-ico ico-red">📦</div><div><div class="lc-title">Hack The Box</div><div class="lc-platform">hackthebox.com</div></div></div>
+        <div class="lc-desc">Tackling real-world style machines — focusing on enumeration, exploitation and post-exploitation. Working through retired machines to build a solid, repeatable penetration testing methodology.</div>
+        <div class="lc-tags"><span class="lc-tag">Pen Testing</span><span class="lc-tag">Enumeration</span><span class="lc-tag">Exploitation</span><span class="lc-tag">CTF</span></div>
+        <div class="prog-row"><span class="prog-lbl">Progress</span><div class="prog-bar"><div class="prog-fill f-amber" style="width:25%"></div></div><span class="status s-ongoing">Building up</span></div>
+      </div>
+      <div class="lc card">
+        <div class="lc-hd"><div class="lc-ico ico-purple">📊</div><div><div class="lc-title">KQL — Kusto Query Language</div><div class="lc-platform">Microsoft Sentinel / Log Analytics</div></div></div>
+        <div class="lc-desc">Learning KQL to query security logs, detect threats and write detection rules in Microsoft Sentinel. Practicing threat hunting queries, event log parsing and building analytics rules for SOC-style workflows.</div>
+        <div class="lc-tags"><span class="lc-tag">KQL</span><span class="lc-tag">Sentinel</span><span class="lc-tag">Threat Hunting</span><span class="lc-tag">SIEM</span><span class="lc-tag">SOC</span></div>
+        <div class="prog-row"><span class="prog-lbl">Progress</span><div class="prog-bar"><div class="prog-fill f-purple" style="width:40%"></div></div><span class="status s-learning">Studying</span></div>
+      </div>
+      <div class="lc card">
+        <div class="lc-hd"><div class="lc-ico ico-amber">☁️</div><div><div class="lc-title">AWS Deep Dive</div><div class="lc-platform">AWS Learning + Labs</div></div></div>
+        <div class="lc-desc">Going deeper into AWS security — studying Security Hub, GuardDuty, CloudTrail and incident response in the cloud. Applying what I learned in Cloud Foundations and Cloud Security coursework to real-world scenarios.</div>
+        <div class="lc-tags"><span class="lc-tag">Security Hub</span><span class="lc-tag">GuardDuty</span><span class="lc-tag">CloudTrail</span><span class="lc-tag">IAM</span></div>
+        <div class="prog-row"><span class="prog-lbl">Progress</span><div class="prog-bar"><div class="prog-fill f-orange" style="width:55%"></div></div><span class="status s-active">Active</span></div>
+      </div>
+    </div>
+
+    <p class="page-label" style="margin-bottom:1rem">// kql_examples</p>
+    <div class="kql-block card">
+      <h3>Failed Login Detection — Brute Force</h3>
+      <div class="kql-code">
+<span class="kt">SecurityEvent</span><br>
+<span class="kk">| where</span> EventID == <span class="ks">4625</span><br>
+<span class="kk">| summarize</span> FailedAttempts = <span class="kt">count</span>() <span class="kk">by</span> Account, IpAddress, <span class="kt">bin</span>(TimeGenerated, <span class="ks">1h</span>)<br>
+<span class="kk">| where</span> FailedAttempts &gt; <span class="ks">10</span><br>
+<span class="kk">| order by</span> FailedAttempts <span class="kk">desc</span><br>
+<span class="kc">// Flag accounts with 10+ failed logins in a 1hr window</span>
+      </div>
+    </div>
+    <div class="kql-block card">
+      <h3>Suspicious Process Execution</h3>
+      <div class="kql-code">
+<span class="kt">DeviceProcessEvents</span><br>
+<span class="kk">| where</span> FileName <span class="kk">in~</span> (<span class="ks">"powershell.exe"</span>, <span class="ks">"cmd.exe"</span>, <span class="ks">"wscript.exe"</span>)<br>
+<span class="kk">| where</span> InitiatingProcessFileName <span class="kk">!in</span> (<span class="ks">"explorer.exe"</span>, <span class="ks">"svchost.exe"</span>)<br>
+<span class="kk">| project</span> TimeGenerated, DeviceName, AccountName, FileName, ProcessCommandLine<br>
+<span class="kk">| take</span> <span class="ks">50</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROJECTS ── -->
+<section class="page" id="projects">
+  <div class="page-inner">
+    <p class="page-label">// projects</p>
+    <h1 class="page-title">What I've<br><span>Built</span></h1>
+    <div class="proj-grid">
+      <div class="proj-card card feat">
+        <div class="proj-vis">🛡️</div>
+        <div>
+          <div class="proj-hd">
+            <span></span>
+            <div style="display:flex;gap:6px">
+              <span class="chip c-teal" style="font-size:10px">Featured</span>
+              <span class="ps ps-done">Completed</span>
+            </div>
+          </div>
+          <div class="proj-body">
+            <div class="proj-title">Security Audit &amp; Analysis Tool</div>
+            <div class="proj-desc">Python-based tool for scanning and analysing security vulnerabilities, with automated reporting, log analysis and a simple web dashboard. Built for Programming Project 1 at RMIT — scored Distinction (74%).</div>
+            <div class="proj-tech"><span class="tt">Python</span><span class="tt">Networking</span><span class="tt">Security Scanning</span><span class="tt">Reporting</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="proj-card card">
+        <div class="proj-hd"><span style="font-size:30px">🔵</span><span class="ps ps-done">Completed</span></div>
+        <div class="proj-body">
+          <div class="proj-title">Cisco Network Lab</div>
+          <div class="proj-desc">Designed and configured a multi-router network topology in Cisco Packet Tracer — VLANs, inter-VLAN routing, OSPF and access control lists to segment and secure traffic between network zones.</div>
+          <div class="proj-tech"><span class="tt">Cisco IOS</span><span class="tt">Packet Tracer</span><span class="tt">VLANs</span><span class="tt">OSPF</span><span class="tt">ACLs</span></div>
+        </div>
+      </div>
+      <div class="proj-card card">
+        <div class="proj-hd"><span style="font-size:30px">🟠</span><span class="ps ps-done">Completed</span></div>
+        <div class="proj-body">
+          <div class="proj-title">AWS Secure Cloud Deployment</div>
+          <div class="proj-desc">Deployed a cloud application on AWS with security-first design — VPC with public/private subnets, least-privilege IAM roles, S3 bucket policies, CloudWatch alerts and hardened Security Groups.</div>
+          <div class="proj-tech"><span class="tt">AWS EC2</span><span class="tt">IAM</span><span class="tt">VPC</span><span class="tt">S3</span><span class="tt">CloudWatch</span></div>
+        </div>
+      </div>
+      <div class="proj-card card">
+        <div class="proj-hd"><span style="font-size:30px">🎯</span><span class="ps ps-wip">In Progress</span></div>
+        <div class="proj-body">
+          <div class="proj-title">TryHackMe Writeups</div>
+          <div class="proj-desc">Documenting my methodology and findings from TryHackMe rooms — enumeration, exploitation steps, tools used and lessons learned. Published on GitHub as a living portfolio of practical security work.</div>
+          <div class="proj-tech"><span class="tt">CTF</span><span class="tt">Nmap</span><span class="tt">Metasploit</span><span class="tt">Writeups</span></div>
+        </div>
+      </div>
+      <div class="proj-card card">
+        <div class="proj-hd"><span style="font-size:30px">📊</span><span class="ps ps-wip">In Progress</span></div>
+        <div class="proj-body">
+          <div class="proj-title">KQL Threat Hunting Playbook</div>
+          <div class="proj-desc">A personal library of KQL detection queries for Microsoft Sentinel — brute force, lateral movement, suspicious processes and data exfiltration. Documented with context and use-case explanations.</div>
+          <div class="proj-tech"><span class="tt">KQL</span><span class="tt">Sentinel</span><span class="tt">Threat Hunting</span><span class="tt">SOC</span></div>
+        </div>
+      </div>
+      <div class="proj-card card">
+        <div class="proj-hd"><span style="font-size:30px">🔍</span><span class="ps ps-done">Completed</span></div>
+        <div class="proj-body">
+          <div class="proj-title">Digital Forensics Investigation</div>
+          <div class="proj-desc">Simulated forensic investigation as part of RMIT coursework — disk imaging, evidence chain of custody, log analysis and professional report writing using Autopsy and Wireshark.</div>
+          <div class="proj-tech"><span class="tt">Autopsy</span><span class="tt">Wireshark</span><span class="tt">Log Analysis</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ── CONTACT ── -->
+<section class="page" id="contact">
+  <div class="page-inner">
+    <p class="page-label">// get_in_touch</p>
+    <h1 class="page-title">Let's<br><span>Connect</span></h1>
+    <div class="contact-grid">
+      <div>
+        <p class="contact-intro">I'm actively looking for my first role in tech — SOC analyst, cyber security, cloud engineer, network engineer or IT support. I bring Cisco experience, AWS confidence and a hunger to keep growing fast. If you have an opportunity, I'd love to chat.</p>
+        <div class="contact-links">
+          <div class="clink card"><div class="clink-ico">📧</div><div><div class="clink-lbl">Email</div><div class="clink-val">royokkoy14@gmail.com </div></div></div>
+          <div class="clink card"><div class="clink-ico">💼</div><div><div class="clink-lbl">LinkedIn</div><div class="clink-val">www.linkedin.com/in/contactokkoy </div></div></div>
+          <div class="clink card"><div class="clink-ico">🐙</div><div><div class="clink-lbl">KC7</div><div class="clink-val">https://kc7app-staging.azurewebsites.net/profile/StealthyNinja3848</div></div></div>
+          <div class="clink card"><div class="clink-ico">📍</div><div><div class="clink-lbl">Location</div><div class="clink-val">Melbourne, VIC, Australia</div></div></div>
+        </div>
+      </div>
+     
+</section>
+
+</div><!-- end page-wrap -->
+
+<script>
+// ── PAGE NAV ──
+const pageIds=['home','about','skills','learning','projects','contact'];
+function goTo(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-btn')[pageIds.indexOf(id)].classList.add('active');
+  window.scrollTo(0,0);
+  if(id==='skills'){
+    setTimeout(()=>{
+      document.querySelectorAll('.sb-fill').forEach(b=>{
+        const w=b.style.width;b.style.width='0';
+        setTimeout(()=>b.style.width=w,80);
+      });
+    },100);
+  }
+}
+
+// ── ANIMATED BACKGROUND ──
+(function(){
+  const canvas=document.getElementById('bg-canvas');
+  const ctx=canvas.getContext('2d');
+  let W,H,nodes;
+
+  function resize(){
+    W=canvas.width=window.innerWidth;
+    H=canvas.height=window.innerHeight;
+  }
+
+  function makeNode(){
+    return{
+      x:Math.random()*W,
+      y:Math.random()*H,
+      vx:(Math.random()-.5)*.32,
+      vy:(Math.random()-.5)*.32,
+      r:Math.random()*1.6+.5,
+      type:Math.floor(Math.random()*3)
+    };
+  }
+
+  function init(){
+    resize();
+    const count=Math.min(Math.floor((W*H)/13000),95);
+    nodes=Array.from({length:count},makeNode);
+  }
+
+  const COLS=['rgba(0,245,196,','rgba(124,58,237,','rgba(96,165,250,'];
+
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    for(let i=0;i<nodes.length;i++){
+      for(let j=i+1;j<nodes.length;j++){
+        const a=nodes[i],b=nodes[j];
+        const dx=a.x-b.x,dy=a.y-b.y;
+        const dist=Math.sqrt(dx*dx+dy*dy);
+        if(dist<155){
+          ctx.beginPath();
+          ctx.moveTo(a.x,a.y);
+          ctx.lineTo(b.x,b.y);
+          ctx.strokeStyle=`rgba(0,245,196,${(1-dist/155)*0.16})`;
+          ctx.lineWidth=.5;
+          ctx.stroke();
+        }
+      }
+    }
+    nodes.forEach(n=>{
+      const col=COLS[n.type];
+      ctx.beginPath();
+      ctx.arc(n.x,n.y,n.r,0,Math.PI*2);
+      ctx.fillStyle=col+'0.75)';
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(n.x,n.y,n.r*3.5,0,Math.PI*2);
+      ctx.fillStyle=col+'0.035)';
+      ctx.fill();
+    });
+  }
+
+  function update(){
+    nodes.forEach(n=>{
+      n.x+=n.vx; n.y+=n.vy;
+      if(n.x<-20)n.x=W+20;
+      if(n.x>W+20)n.x=-20;
+      if(n.y<-20)n.y=H+20;
+      if(n.y>H+20)n.y=-20;
+    });
+  }
+
+  function loop(){update();draw();requestAnimationFrame(loop);}
+
+  window.addEventListener('resize',()=>{resize();init()});
+
+  window.addEventListener('mousemove',e=>{
+    nodes.forEach(n=>{
+      const dx=n.x-e.clientX,dy=n.y-e.clientY;
+      const d=Math.sqrt(dx*dx+dy*dy);
+      if(d<90){
+        n.vx+=dx/d*.07;
+        n.vy+=dy/d*.07;
+        const spd=Math.sqrt(n.vx*n.vx+n.vy*n.vy);
+        if(spd>.85){n.vx=n.vx/spd*.85;n.vy=n.vy/spd*.85;}
+      }
+    });
+  });
+
+  init();loop();
+})();
+</script>
+</body>
+</html>
